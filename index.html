@@ -99,14 +99,46 @@
     animation: fadeUp 1.4s ease-out;
   }
 
+  .hero-content {
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+  }
+
   .hero-content img.logo-main {
     max-width: 90vw;
     width: 520px;
     height: auto;
     margin-bottom: 28px;
-    perspective: 1000px;
+    -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
+    opacity: 1;
+    will-change: transform, opacity;
+  }
+
+  /* Fallback: if JS never runs, animate straight from CSS on load so the
+     logo is never stuck invisible on any device/browser. */
+  .hero-content img.logo-main {
+    -webkit-animation: rollIn3D 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation: rollIn3D 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-content img.logo-main.roll-in {
+    -webkit-animation: rollIn3D 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rollIn3D 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @-webkit-keyframes rollIn3D {
+    0% {
+      opacity: 0;
+      -webkit-transform: translateX(-120%) rotateY(-360deg) rotateX(15deg);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      -webkit-transform: translateX(0) rotateY(0deg) rotateX(0deg);
+    }
   }
 
   @keyframes rollIn3D {
@@ -415,6 +447,13 @@ const translations = {
     "lang-ru-name": "Russe", "lang-ru-level": "Maîtrise professionnelle"
   }
 };
+
+window.addEventListener('DOMContentLoaded', function() {
+  var logo = document.querySelector('.logo-main');
+  if (logo) {
+    logo.classList.add('roll-in');
+  }
+});
 
 function setLang(lang) {
   const dict = translations[lang];
