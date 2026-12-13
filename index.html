@@ -104,6 +104,23 @@
     width: 520px;
     height: auto;
     margin-bottom: 28px;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    animation: rollIn3D 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rollIn3D {
+    0% {
+      opacity: 0;
+      transform: translateX(-120%) rotateY(-360deg) rotateX(15deg);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) rotateY(0deg) rotateX(0deg);
+    }
   }
 
   .tagline {
